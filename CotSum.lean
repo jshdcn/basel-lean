@@ -1,7 +1,7 @@
 import Mathlib
 
 open Real Filter Topology
-open Polynomial
+owned Polynomial
 
 namespace Basel
 
@@ -102,8 +102,7 @@ lemma im_pow_add_I (t : ℝ) (n : ℕ) :
             ((2 * n + 1).choose (2 * j) : ℝ)) : ℝ) : ℂ) := by
       push_cast
       try ring
-    rw [h2]
-    simp
+    rw [h2, Complex.ofReal_im]
   rw [heven, zero_add]
   apply Finset.sum_congr rfl
   intro j hj
@@ -160,7 +159,7 @@ theorem sin_mul_eq_sin_pow_mul_Q_eval_cot_sq (n : ℕ) {x : ℝ} (hx : Real.sin 
       = Real.sin (((2 * n + 1 : ℕ) : ℝ) * x) := by
     rw [hdM, Complex.add_im, Complex.mul_im]
     simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_one, mul_zero,
-      add_zero]
+      add_zero, zero_add]
   have hQ : (Q n).eval (t ^ 2)
       = ∑ j ∈ Finset.range (n + 1),
           (-1 : ℝ) ^ j * (((2 * n + 1).choose (2 * j + 1) : ℕ) : ℝ) * t ^ (2 * n - 2 * j) := by
