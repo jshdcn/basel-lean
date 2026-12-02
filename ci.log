@@ -1,54 +1,155 @@
-CotSum.lean:93:50: error: unsolved goals
-t : ℝ
+CotSum.lean:4:0: error: unexpected identifier; expected command
+CotSum.lean:8:30: error: failed to prove index is valid, possible solutions:
+  - Use `have`-expressions to prove the index is valid
+  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
+  - Use `a[i]?` notation instead, result is an `Option` type
+  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
+X : ?m.1
 n : ℕ
-hbase : ↑t + Complex.I = Complex.I * 1 + ↑t
-j : ℕ
-hj : j ∈ Finset.range (n + 1)
-h1 : (Complex.I * 1) ^ (2 * j) = ↑((-1) ^ j)
-h2 :
-  ↑((-1) ^ j) * ↑t ^ (2 * n + 1 - 2 * j) * ↑((2 * n + 1).choose (2 * j)) =
-    ↑((-1) ^ j * t ^ (2 * n + 1 - 2 * j) * ↑((2 * n + 1).choose (2 * j)))
-⊢ ((-1) ^ j).re * (↑t ^ (2 * n + 1 - 2 * j)).im + ((-1) ^ j).im * (↑t ^ (2 * n + 1 - 2 * j)).re = 0 ∨
-    (2 * n + 1).choose (2 * j) = 0
-CotSum.lean:122:89: warning: This simp argument is unused:
+⊢ ?m.5 ℝ X
+CotSum.lean:10:4: error(lean.unknownIdentifier): Unknown identifier `C`
+CotSum.lean:10:70: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow idx✝ ℕ ?m.28
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CotSum.lean:13:5: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:27:32: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:27:72: error: unsolved goals
+x✝ : Sort u_1
+Q : x✝
+n : ℕ
+⊢ Sort ?u.20
+
+x✝ : Sort u_1
+Q : x✝
+n : ℕ
+⊢ ?m.20
+CotSum.lean:31:31: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:45:34: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:46:10: error: Function expected at
+  Q
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  n
+CotSum.lean:50:5: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:50:63: error: unsolved goals
+x✝ : Sort u_1
+Q : x✝
+n : ℕ
+hn : 1 ≤ n
+⊢ Sort ?u.25
+
+x✝ : Sort u_1
+Q : x✝
+n : ℕ
+hn : 1 ≤ n
+⊢ ?m.27
+CotSum.lean:121:89: warning: This simp argument is unused:
   zero_mul
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-CotSum.lean:160:48: error: unsolved goals
-n : ℕ
-x : ℝ
-s : ℝ := sin x
-hx : s ≠ 0
-hs_def : s = sin x
-c : ℝ := cos x
-hc_def : c = cos x
-t : ℝ := cot x
-ht_def : t = cot x
-hst : s * t = c
-hsp : ↑(s ^ (2 * n + 1)) = ↑s ^ (2 * n + 1)
-hbase : ↑c + ↑s * Complex.I = ↑s * (↑t + Complex.I)
-hpow : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑s ^ (2 * n + 1) * (↑t + Complex.I) ^ (2 * n + 1)
-him : ((↑c + ↑s * Complex.I) ^ (2 * n + 1)).im = s ^ (2 * n + 1) * ((↑t + Complex.I) ^ (2 * n + 1)).im
-hdM : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑(cos (↑(2 * n + 1) * x)) + ↑(sin (↑(2 * n + 1) * x)) * Complex.I
-⊢ 0 + sin (↑(2 * n + 1) * x) = sin (↑(2 * n + 1) * x)
-CotSum.lean:148:53: warning: This simp argument is unused:
+CotSum.lean:104:6: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CotSum.lean:119:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CotSum.lean:123:2: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CotSum.lean:127:36: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:163:13: error: Function expected at
+  Q
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  n
+CotSum.lean:147:53: warning: This simp argument is unused:
   mul_zero
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-CotSum.lean:261:8: warning: declaration uses `sorry`
+CotSum.lean:199:5: error: Function expected at
+  Q
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  n
+
+Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CotSum.lean:199:46: error: unsolved goals
+x✝ : Sort u_1
+Q : x✝
+n k : ℕ
+hk1 : 1 ≤ k
+hkn : k ≤ n
+hne : sin (xk n k) ≠ 0
+⊢ sorry = 0
+CotSum.lean:260:8: warning: declaration uses `sorry`
 Try this:
   [apply] ring_nf
   
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-CotSum.lean:392:4: warning: Unused tactic linter: `try` can be removed.
+CotSum.lean:391:4: warning: Unused tactic linter: `try` can be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 Try this:
@@ -57,7 +158,7 @@ Try this:
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-CotSum.lean:420:4: warning: Unused tactic linter: `try` can be removed.
+CotSum.lean:419:4: warning: Unused tactic linter: `try` can be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 'Basel.basel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
