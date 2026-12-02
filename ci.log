@@ -1,91 +1,3 @@
-CotSum.lean:4:0: error: unexpected identifier; expected command
-CotSum.lean:8:30: error: failed to prove index is valid, possible solutions:
-  - Use `have`-expressions to prove the index is valid
-  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
-  - Use `a[i]?` notation instead, result is an `Option` type
-  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
-X : ?m.1
-n : ℕ
-⊢ ?m.5 ℝ X
-CotSum.lean:10:4: error(lean.unknownIdentifier): Unknown identifier `C`
-CotSum.lean:10:70: error(lean.synthInstanceFailed): failed to synthesize instance of type class
-  HPow idx✝ ℕ ?m.28
-
-Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-CotSum.lean:13:5: error: Function expected at
-  Q
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  n
-
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:27:32: error: Function expected at
-  Q
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  n
-
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:27:72: error: unsolved goals
-x✝ : Sort u_1
-Q : x✝
-n : ℕ
-⊢ Sort ?u.20
-
-x✝ : Sort u_1
-Q : x✝
-n : ℕ
-⊢ ?m.20
-CotSum.lean:31:31: error: Function expected at
-  Q
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  n
-
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:45:34: error: Function expected at
-  Q
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  n
-
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:46:10: error: Function expected at
-  Q
-but this term has type
-  x✝
-
-Note: Expected a function because this term is being applied to the argument
-  n
-CotSum.lean:50:5: error: Function expected at
-  Q
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  n
-
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:50:63: error: unsolved goals
-x✝ : Sort u_1
-Q : x✝
-n : ℕ
-hn : 1 ≤ n
-⊢ Sort ?u.25
-
-x✝ : Sort u_1
-Q : x✝
-n : ℕ
-hn : 1 ≤ n
-⊢ ?m.27
 CotSum.lean:121:89: warning: This simp argument is unused:
   zero_mul
 
@@ -102,22 +14,6 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 CotSum.lean:123:2: warning: Unused tactic linter: `try` can be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-CotSum.lean:127:36: error: Function expected at
-  Q
-but this term has type
-  ?m.1
-
-Note: Expected a function because this term is being applied to the argument
-  n
-
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:163:13: error: Function expected at
-  Q
-but this term has type
-  x✝
-
-Note: Expected a function because this term is being applied to the argument
-  n
 CotSum.lean:147:53: warning: This simp argument is unused:
   mul_zero
 
@@ -125,23 +21,15 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-CotSum.lean:199:5: error: Function expected at
-  Q
-but this term has type
-  ?m.1
+CotSum.lean:136:4: warning: Unused tactic linter: `try` can be removed.
 
-Note: Expected a function because this term is being applied to the argument
-  n
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CotSum.lean:140:4: warning: Unused tactic linter: `try` can be removed.
 
-Hint: The identifier `Q` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-CotSum.lean:199:46: error: unsolved goals
-x✝ : Sort u_1
-Q : x✝
-n k : ℕ
-hk1 : 1 ≤ k
-hkn : k ≤ n
-hne : sin (xk n k) ≠ 0
-⊢ sorry = 0
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CotSum.lean:154:6: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
 CotSum.lean:260:8: warning: declaration uses `sorry`
 Try this:
   [apply] ring_nf
