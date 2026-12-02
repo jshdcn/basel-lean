@@ -1,0 +1,47 @@
+@Polynomial.finsetSum_coeff : ∀ {R : Type u_1} [inst : Semiring R] {ι : Type u_2} (s : Finset ι) (f : ι → Polynomial R)
+  (n : ℕ), (∑ b ∈ s, f b).coeff n = ∑ b ∈ s, (f b).coeff n
+@Polynomial.coeff_C_mul : ∀ {R : Type u_1} {a : R} {n : ℕ} [inst : Semiring R] (p : Polynomial R),
+  (Polynomial.C a * p).coeff n = a * p.coeff n
+@Polynomial.coeff_X_pow : ∀ {R : Type u_1} [inst : Semiring R] (k n : ℕ),
+  (Polynomial.X ^ k).coeff n = if n = k then 1 else 0
+@Polynomial.natDegree_le_iff_coeff_eq_zero : ∀ {R : Type u_1} {n : ℕ} [inst : Semiring R] {p : Polynomial R},
+  p.natDegree ≤ n ↔ ∀ (N : ℕ), n < N → p.coeff N = 0
+@Polynomial.natDegree_eq_of_le_of_coeff_ne_zero : ∀ {R : Type u_1} {n : ℕ} [inst : Semiring R] {p : Polynomial R},
+  p.natDegree ≤ n → p.coeff n ≠ 0 → p.natDegree = n
+@Finset.sum_eq_single : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),
+  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a
+@Nat.sub_sub_self : ∀ {n m : ℕ}, m ≤ n → n - (n - m) = m
+Real.cot_eq_cos_div_sin : ∀ (x : ℝ), Real.cot x = Real.cos x / Real.sin x
+@Real.sin_lt : ∀ {x : ℝ}, 0 < x → Real.sin x < x
+@Real.lt_tan : ∀ {x : ℝ}, 0 < x → x < Real.pi / 2 → x < Real.tan x
+@Real.sin_eq_zero_iff : ∀ {x : ℝ}, Real.sin x = 0 ↔ ∃ n, ↑n * Real.pi = x
+@tendsto_of_tendsto_of_tendsto_of_le_of_le : ∀ {α : Type u_1} {β : Type u_2} [ts : TopologicalSpace α]
+  [inst : Preorder α] [OrderTopology α] {f g h : β → α} {b : Filter β} {a : α},
+  Filter.Tendsto g b (nhds a) → Filter.Tendsto h b (nhds a) → g ≤ f → f ≤ h → Filter.Tendsto f b (nhds a)
+CotSum.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `tendsto_add_atTop_iff_nat`
+@Summable.hasSum_iff_tendsto_nat : ∀ {M : Type u_1} [inst : AddCommMonoid M] [inst_1 : TopologicalSpace M] {m : M}
+  [T2Space M] {f : ℕ → M},
+  Summable f → (HasSum f m ↔ Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, f i) Filter.atTop (nhds m))
+@summable_of_sum_range_le : ∀ {f : ℕ → ℝ} {c : ℝ},
+  (∀ (n : ℕ), 0 ≤ f n) → (∀ (n : ℕ), ∑ i ∈ Finset.range n, f i ≤ c) → Summable f
+Complex.cos_add_sin_mul_I_pow : ∀ (n : ℕ) (z : ℂ),
+  (Complex.cos z + Complex.sin z * Complex.I) ^ n = Complex.cos (↑n * z) + Complex.sin (↑n * z) * Complex.I
+Real.sin_sub : ∀ (x y : ℝ), Real.sin (x - y) = Real.sin x * Real.cos y - Real.cos x * Real.sin y
+@add_pow : ∀ {R : Type u_1} [inst : CommSemiring R] (x y : R) (n : ℕ),
+  (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * ↑(n.choose m)
+Complex.mul_im : ∀ (z w : ℂ), (z * w).im = z.re * w.im + z.im * w.re
+Complex.ofReal_im : ∀ (r : ℝ), (↑r).im = 0
+@Finset.Ico_add_one_right_eq_Icc : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : One α]
+  [inst_2 : LocallyFiniteOrder α] [inst_3 : Add α] [SuccAddOrder α] [NoMaxOrder α] (a b : α),
+  Finset.Ico a (b + 1) = Finset.Icc a b
+@Finset.sum_Ico_eq_sum_range : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (m n : ℕ),
+  ∑ k ∈ Finset.Ico m n, f k = ∑ k ∈ Finset.range (n - m), f (m + k)
+@Finset.sum_range_succ' : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
+  ∑ k ∈ Finset.range (n + 1), f k = ∑ k ∈ Finset.range n, f (k + 1) + f 0
+@Polynomial.coeff_eq_esymm_roots_of_card : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R]
+  {p : Polynomial R},
+  p.roots.card = p.natDegree →
+    ∀ {k : ℕ}, k ≤ p.natDegree → p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k)
+Polynomial.Chebyshev.U_real_cos : ∀ (θ : ℝ) (n : ℤ),
+  Polynomial.eval (Real.cos θ) (Polynomial.Chebyshev.U ℝ n) * Real.sin θ = Real.sin ((↑n + 1) * θ)
+hasSum_zeta_two : HasSum (fun n => 1 / ↑n ^ 2) (Real.pi ^ 2 / 6)

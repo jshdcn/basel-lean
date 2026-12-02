@@ -1,0 +1,15 @@
+Axioms.lean:1:0: error: unknown module prefix 'CotSum'
+
+No directory 'CotSum' or file 'CotSum.olean' in the search path entries:
+/home/runner/work/basel-lean/basel-lean/.lake/packages/Cli/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/batteries/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/Qq/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/aesop/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/importGraph/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/plausible/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/packages/mathlib/.lake/build/lib/lean
+/home/runner/work/basel-lean/basel-lean/.lake/build/lib/lean
+/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean
+/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean
