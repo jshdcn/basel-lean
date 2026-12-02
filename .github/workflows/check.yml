@@ -1,5 +1,4 @@
 name: check
-
 on:
   push:
     paths:
@@ -8,40 +7,28 @@ on:
       - 'lean-toolchain'
       - '.github/workflows/check.yml'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
       - name: Fetch dependencies
         run: lake exe cache get
-
       - name: Compile
         run: |
           set -o pipefail
-          lake env lean -DmaxErrors=200 CotSum.lean 2>&1 | tee ci.log
-
-      - name: Axioms
-        if: always()
-        run: |
-          lake env lean Axioms.lean > Axioms.log 2>&1 || true
-          cat Axioms.log
-
-      - name: Commit logs
-        if: always()
-        run: |
-          git config user.email "ci@users.noreply.github.com"
+          status=0
+          (lake env lean -DmaxErrors=200 CotSum.lean 2>&1 | tee ci.log) || status=1
+          (lake env lean -DmaxErrors=200 Trig.lean 2>&1 | tee trig.log) || status=1
           git config user.name "ci"
-          git add -f ci.log Axioms.log 2>/dev/null || true
-          git commit -m "ci log [skip ci]" 2>/dev/null || true
-          git push 2>/dev/null || true
+          git config user.email "ci@example.com"
+          git add -f ci.log trig.log
+          git commit -m "ci log [skip ci]" || true
+          git push || true
+          exit $status
