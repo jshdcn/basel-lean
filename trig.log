@@ -1,6 +1,3 @@
-Trig.lean:17:4: warning: Unused tactic linter: `try` can be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
 Trig.lean:48:50: error: unsolved goals
 t : ℝ
 n : ℕ
@@ -13,65 +10,10 @@ h2 :
     ↑((-1) ^ j * t ^ (2 * n + 1 - 2 * j) * ↑((2 * n + 1).choose (2 * j)))
 ⊢ ((-1) ^ j).re * (↑t ^ (2 * n + 1 - 2 * j)).im + ((-1) ^ j).im * (↑t ^ (2 * n + 1 - 2 * j)).re = 0 ∨
     (2 * n + 1).choose (2 * j) = 0
-Trig.lean:91:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  ?f (?a ^ ?n)
-in the target expression
-  ↑(s ^ (2 * n + 1)) = ↑s ^ (2 * n + 1)
-
-n : ℕ
-x : ℝ
-s : ℝ := Real.sin x
-hx : s ≠ 0
-hs_def : s = Real.sin x
-c : ℝ := Real.cos x
-hc_def : c = Real.cos x
-t : ℝ := Real.cot x
-ht_def : t = Real.cot x
-hst : s * t = c
-⊢ ↑(s ^ (2 * n + 1)) = ↑s ^ (2 * n + 1)
-Trig.lean:100:72: error: unsolved goals
-n : ℕ
-x : ℝ
-s : ℝ := Real.sin x
-hx : s ≠ 0
-hs_def : s = Real.sin x
-c : ℝ := Real.cos x
-hc_def : c = Real.cos x
-t : ℝ := Real.cot x
-ht_def : t = Real.cot x
-hst : s * t = c
-hsp : ↑(s ^ (2 * n + 1)) = ↑s ^ (2 * n + 1)
-hbase : ↑c + ↑s * Complex.I = ↑s * (↑t + Complex.I)
-hpow : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑s ^ (2 * n + 1) * (↑t + Complex.I) ^ (2 * n + 1)
-⊢ s ^ (2 * n + 1) * ((↑t + Complex.I) ^ (2 * n + 1)).im + 0 * ((↑t + Complex.I) ^ (2 * n + 1)).re =
-    s ^ (2 * n + 1) * ((↑t + Complex.I) ^ (2 * n + 1)).im
-Trig.lean:112:4: error: Type mismatch
-  h
-has type
-  (↑(Real.cos x) + ↑(Real.sin x) * Complex.I) ^ (2 * n + 1) =
-    Complex.cos ↑(↑(2 * n + 1) * x) + Complex.sin ↑(↑(2 * n + 1) * x) * Complex.I
-but is expected to have type
-  (↑(Real.cos x) + ↑(Real.sin x) * Complex.I) ^ (2 * n + 1) =
-    ↑(Real.cos (↑(2 * n + 1) * x)) + ↑(Real.sin (↑(2 * n + 1) * x)) * Complex.I
-Trig.lean:102:53: warning: This simp argument is unused:
-  mul_one
+Trig.lean:77:89: warning: This simp argument is unused:
+  zero_mul
 
 Hint: Omit it from the simp argument list.
-  [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, mul_zero, add_zero]
+  [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Trig.lean:102:62: warning: This simp argument is unused:
-  mul_zero
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, mul_one, add_zero]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Trig.lean:102:72: warning: This simp argument is unused:
-  add_zero
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, mul_one, mul_zero]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-'Basel.Trig.sin_mul_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
