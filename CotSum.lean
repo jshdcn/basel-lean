@@ -1,28 +1,346 @@
 import Mathlib
 
-#check @Polynomial.finsetSum_coeff
-#check @Polynomial.coeff_C_mul
-#check @Polynomial.coeff_X_pow
-#check @Polynomial.natDegree_le_iff_coeff_eq_zero
-#check @Polynomial.natDegree_eq_of_le_of_coeff_ne_zero
-#check @Finset.sum_eq_single
-#check @Nat.sub_sub_self
-#check @Real.cot_eq_cos_div_sin
-#check @Real.sin_lt
-#check @Real.lt_tan
-#check @Real.sin_eq_zero_iff
-#check @tendsto_of_tendsto_of_tendsto_of_le_of_le
-#check @tendsto_add_atTop_iff_nat
-#check @Summable.hasSum_iff_tendsto_nat
-#check @summable_of_sum_range_le
-#check @Complex.cos_add_sin_mul_I_pow
-#check @Real.sin_sub
-#check @add_pow
-#check @Complex.mul_im
-#check @Complex.ofReal_im
-#check @Finset.Ico_add_one_right_eq_Icc
-#check @Finset.sum_Ico_eq_sum_range
-#check @Finset.sum_range_succ'
-#check @Polynomial.coeff_eq_esymm_roots_of_card
-#check @Polynomial.Chebyshev.U_real_cos
-#check @hasSum_zeta_two
+open Real Filter Topology
+open Polynomial
+
+namespace Basel
+
+noncomputable def Q (n : ℕ) : ℝ[X] :=
+  ∑ j ∈ Finset.range (n + 1),
+    C (((-1 : ℝ) ^ j) * (((2 * n + 1).choose (2 * j + 1) : ℕ) : ℝ)) * X ^ (n - j)
+
+theorem Q_coeff (n k : ℕ) (hk : k ≤ n) :
+    (Q n).coeff k
+      = (-1 : ℝ) ^ (n - k) * (((2 * n + 1).choose (2 * (n - k) + 1) : ℕ) : ℝ) := by
+  have hmem : n - k ∈ Finset.range (n + 1) := by
+    rw [Finset.mem_range]; omega
+  rw [Q, Polynomial.finsetSum_coeff]
+  rw [Finset.sum_eq_single_of_mem (n - k) hmem]
+  · rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow, Nat.sub_sub_self hk]
+    simp
+  · intro j hj hjk
+    rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+    have hjle : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    have hne : k ≠ n - j := by omega
+    simp [hne]
+
+theorem Q_coeff_self (n : ℕ) : (Q n).coeff n = ((2 * n + 1 : ℕ) : ℝ) := by
+  rw [Q_coeff n n le_rfl]
+  simp [Nat.choose_one_right]
+
+theorem Q_natDegree (n : ℕ) : (Q n).natDegree = n := by
+  refine Polynomial.natDegree_eq_of_le_of_coeff_ne_zero ?_ ?_
+  · rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
+    intro N hN
+    rw [Q, Polynomial.finsetSum_coeff]
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
+    have hjle : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
+    have hne : N ≠ n - j := by omega
+    simp [hne]
+  · rw [Q_coeff_self]
+    exact_mod_cast (by omega : 2 * n + 1 ≠ 0)
+
+theorem Q_leadingCoeff (n : ℕ) : (Q n).leadingCoeff = ((2 * n + 1 : ℕ) : ℝ) := by
+  change (Q n).coeff (Q n).natDegree = _
+  rw [Q_natDegree, Q_coeff_self]
+
+theorem Q_coeff_pred (n : ℕ) (hn : 1 ≤ n) :
+    (Q n).coeff (n - 1) = -(((2 * n + 1).choose 3 : ℕ) : ℝ) := by
+  rw [Q_coeff n (n - 1) (by omega)]
+  have h1 : n - (n - 1) = 1 := by omega
+  rw [h1]
+  norm_num
+
+theorem sin_mul_eq_sin_pow_mul_Q_eval_cot_sq (n : ℕ) {x : ℝ} (hx : Real.sin x ≠ 0) :
+    Real.sin (((2 * n + 1 : ℕ) : ℝ) * x)
+      = Real.sin x ^ (2 * n + 1) * (Q n).eval (Real.cot x ^ 2) := by
+  sorry
+
+noncomputable def xk (n k : ℕ) : ℝ := (k : ℝ) * Real.pi / (((2 * n + 1 : ℕ)) : ℝ)
+
+theorem xk_mul (n k : ℕ) : (((2 * n + 1 : ℕ)) : ℝ) * xk n k = (k : ℝ) * Real.pi := by
+  rw [xk]
+  have h : (((2 * n + 1 : ℕ)) : ℝ) ≠ 0 := by positivity
+  field_simp
+
+theorem xk_pos_and_lt (n k : ℕ) (hk1 : 1 ≤ k) (hkn : k ≤ n) :
+    0 < xk n k ∧ xk n k < Real.pi / 2 := by
+  have hden : (0 : ℝ) < (((2 * n + 1 : ℕ)) : ℝ) := by positivity
+  constructor
+  · rw [xk]; positivity
+  · rw [xk, div_lt_div_iff hden (by norm_num : (0 : ℝ) < 2)]
+    have hknn : (k : ℝ) ≤ (n : ℝ) := by exact_mod_cast hkn
+    nlinarith [Real.pi_pos]
+
+theorem sin_xk_ne_zero (n k : ℕ) (hk1 : 1 ≤ k) (hkn : k ≤ n) : Real.sin (xk n k) ≠ 0 := by
+  obtain ⟨h0, hlt⟩ := xk_pos_and_lt n k hk1 hkn
+  exact ne_of_gt (Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos]))
+
+theorem Q_eval_cot_sq_xk_eq_zero (n k : ℕ) (hk1 : 1 ≤ k) (hkn : k ≤ n) :
+    (Q n).eval (Real.cot (xk n k) ^ 2) = 0 := by
+  have hne := sin_xk_ne_zero n k hk1 hkn
+  have hid := sin_mul_eq_sin_pow_mul_Q_eval_cot_sq n hne
+  have hsin : Real.sin (((2 * n + 1 : ℕ) : ℝ) * xk n k) = 0 := by
+    rw [xk_mul, Real.sin_nat_mul_pi]
+  rw [hsin] at hid
+  have hpow : Real.sin (xk n k) ^ (2 * n + 1) ≠ 0 := pow_ne_zero _ hne
+  exact (mul_eq_zero.mp hid.symm).resolve_left hpow
+
+theorem cot_pos {x : ℝ} (h0 : 0 < x) (hp : x < Real.pi / 2) : 0 < Real.cot x := by
+  rw [Real.cot_eq_cos_div_sin]
+  exact div_pos
+    (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hp⟩)
+    (Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos]))
+
+theorem cot_sq_xk_injective (n : ℕ) {a b : ℕ} (ha1 : 1 ≤ a) (han : a ≤ n) (hb1 : 1 ≤ b)
+    (hbn : b ≤ n) (h : Real.cot (xk n a) ^ 2 = Real.cot (xk n b) ^ 2) : a = b := by
+  have ha := xk_pos_and_lt n a ha1 han
+  have hb := xk_pos_and_lt n b hb1 hbn
+  have hca := cot_pos ha.1 ha.2
+  have hcb := cot_pos hb.1 hb.2
+  have hcab : Real.cot (xk n a) = Real.cot (xk n b) := by
+    have h1 : (Real.cot (xk n a) - Real.cot (xk n b)) *
+        (Real.cot (xk n a) + Real.cot (xk n b)) = 0 := by nlinarith [h]
+    have h2 : 0 < Real.cot (xk n a) + Real.cot (xk n b) := by linarith
+    have h3 : Real.cot (xk n a) - Real.cot (xk n b) = 0 :=
+      (mul_eq_zero.mp h1).resolve_right (ne_of_gt h2)
+    linarith
+  have hsub : Real.sin (xk n b - xk n a) = 0 := by
+    rw [Real.sin_sub]
+    rw [Real.cot_eq_cos_div_sin] at hcab
+    have hsa := sin_xk_ne_zero n a ha1 han
+    have hsb := sin_xk_ne_zero n b hb1 hbn
+    field_simp at hcab
+    linarith
+  have hlt : |xk n b - xk n a| < Real.pi / 2 := by
+    rw [abs_lt]
+    constructor <;> linarith [ha.1, ha.2, hb.1, hb.2]
+  have hzero : xk n b - xk n a = 0 := by
+    rcases Real.sin_eq_zero_iff.mp hsub with ⟨m, hm⟩
+    have habs : |((m : ℝ))| * Real.pi < Real.pi / 2 := by
+      rw [← hm, abs_mul, abs_of_pos Real.pi_pos]
+      exact hlt
+    have hm0 : m = 0 := by
+      have hlt1 : |m| < 1 := by
+        have : ((|m| : ℤ) : ℝ) < 1 := by push_cast; nlinarith [Real.pi_pos]
+        exact_mod_cast this
+      exact Int.abs_lt_one_iff.mp hlt1
+    rw [hm0] at hm
+    simpa using hm.symm
+  have hxab : xk n a = xk n b := by linarith
+  rw [xk] at hxab
+  field_simp at hxab
+  have : (a : ℝ) = (b : ℝ) := by nlinarith [Real.pi_pos]
+  exact_mod_cast this
+
+theorem sum_cot_sq (n : ℕ) :
+    ∑ k ∈ Finset.Icc 1 n, Real.cot (xk n k) ^ 2
+      = (n : ℝ) * (2 * (n : ℝ) - 1) / 3 := by
+  sorry
+
+theorem cot_sq_lt_inv_sq {x : ℝ} (h0 : 0 < x) (hp : x < Real.pi / 2) :
+    Real.cot x ^ 2 < 1 / x ^ 2 := by
+  have htan : x < Real.tan x := Real.lt_tan h0 hp
+  have hsin : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith [Real.pi_pos])
+  have hcos : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hp⟩
+  have htan' : x < Real.sin x / Real.cos x := by
+    rwa [Real.tan_eq_sin_div_cos] at htan
+  have hxcos : x * Real.cos x < Real.sin x := by
+    have h := mul_lt_mul_of_pos_right htan' hcos
+    rwa [div_mul_cancel₀ _ (ne_of_gt hcos)] at h
+  have hmain : Real.cos x ^ 2 * x ^ 2 < Real.sin x ^ 2 := by
+    nlinarith [hxcos, hcos, hsin, h0]
+  rw [Real.cot_eq_cos_div_sin, div_pow, div_lt_div_iff (by positivity) (by positivity)]
+  simpa using hmain
+
+theorem inv_sq_lt_inv_sin_sq {x : ℝ} (h0 : 0 < x) (hp : x < Real.pi) :
+    1 / x ^ 2 < 1 / Real.sin x ^ 2 := by
+  have hsin : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi h0 hp
+  have hlt : Real.sin x < x := Real.sin_lt h0
+  have hsq : Real.sin x ^ 2 < x ^ 2 := by nlinarith
+  rw [div_lt_div_iff (by positivity) (by positivity)]
+  simpa using hsq
+
+noncomputable def S (n : ℕ) : ℝ := ∑ k ∈ Finset.Icc 1 n, 1 / (k : ℝ) ^ 2
+
+noncomputable def T (n : ℕ) : ℝ := ∑ k ∈ Finset.range n, 1 / (k : ℝ) ^ 2
+
+theorem T_succ_eq_S (n : ℕ) : T (n + 1) = S n := by
+  rw [T, S, ← Finset.Ico_add_one_right_eq_Icc, Finset.sum_Ico_eq_sum_range]
+  rw [Finset.sum_range_succ']
+  rw [show (1 : ℝ) / ((0 : ℕ) : ℝ) ^ 2 = 0 by norm_num, add_zero]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [Nat.add_comm]
+
+theorem lower_bound (n : ℕ) :
+    Real.pi ^ 2 * ((n : ℝ) * (2 * (n : ℝ) - 1)) / (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2) ≤ S n := by
+  have hstep : ∀ k ∈ Finset.Icc 1 n,
+      Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 * (Real.cot (xk n k) ^ 2) ≤ 1 / (k : ℝ) ^ 2 := by
+    intro k hk
+    obtain ⟨hk1, hkn⟩ := Finset.mem_Icc.mp hk
+    obtain ⟨h0, hp⟩ := xk_pos_and_lt n k hk1 hkn
+    have hlt := cot_sq_lt_inv_sq h0 hp
+    have hk0 : ((k : ℝ)) ≠ 0 := by
+      have : k ≠ 0 := by omega
+      exact_mod_cast this
+    have hpi0 : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+    have hd0 : (((2 * n + 1 : ℕ)) : ℝ) ≠ 0 := by positivity
+    have hxk : 1 / (xk n k) ^ 2 = (((2 * n + 1 : ℕ)) : ℝ) ^ 2 / ((k : ℝ) ^ 2 * Real.pi ^ 2) := by
+      rw [xk]
+      field_simp
+      ring
+    rw [hxk] at hlt
+    have hpos : (0 : ℝ) < Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 := by positivity
+    have h := mul_lt_mul_of_pos_left hlt hpos
+    have heq : Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 *
+        ((((2 * n + 1 : ℕ)) : ℝ) ^ 2 / ((k : ℝ) ^ 2 * Real.pi ^ 2)) = 1 / (k : ℝ) ^ 2 := by
+      field_simp
+      ring
+    rw [heq] at h
+    exact le_of_lt h
+  have hsum := Finset.sum_le_sum hstep
+  rw [← Finset.mul_sum, sum_cot_sq] at hsum
+  have heq : Real.pi ^ 2 * ((n : ℝ) * (2 * (n : ℝ) - 1)) /
+      (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2)
+      = Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 * ((n : ℝ) * (2 * (n : ℝ) - 1) / 3) := by
+    ring
+  rw [heq]
+  exact hsum
+
+theorem upper_bound (n : ℕ) :
+    S n ≤ 2 * Real.pi ^ 2 * ((n : ℝ) * ((n : ℝ) + 1)) / (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2) := by
+  have hcard : (Finset.Icc 1 n).card = n := by
+    rw [Finset.card_Icc]; omega
+  have hstep : ∀ k ∈ Finset.Icc 1 n,
+      1 / (k : ℝ) ^ 2 ≤ Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 *
+        (1 + Real.cot (xk n k) ^ 2) := by
+    intro k hk
+    obtain ⟨hk1, hkn⟩ := Finset.mem_Icc.mp hk
+    obtain ⟨h0, hp⟩ := xk_pos_and_lt n k hk1 hkn
+    have hlt := inv_sq_lt_inv_sin_sq h0 (by linarith [Real.pi_pos, hp])
+    have hk0 : ((k : ℝ)) ≠ 0 := by
+      have : k ≠ 0 := by omega
+      exact_mod_cast this
+    have hpi0 : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
+    have hd0 : (((2 * n + 1 : ℕ)) : ℝ) ≠ 0 := by positivity
+    have hs0 : Real.sin (xk n k) ≠ 0 := sin_xk_ne_zero n k hk1 hkn
+    have hxk : 1 / (xk n k) ^ 2 = (((2 * n + 1 : ℕ)) : ℝ) ^ 2 / ((k : ℝ) ^ 2 * Real.pi ^ 2) := by
+      rw [xk]
+      field_simp
+      ring
+    have hcot : 1 / Real.sin (xk n k) ^ 2 = 1 + Real.cot (xk n k) ^ 2 := by
+      have hs : Real.sin (xk n k) ^ 2 + Real.cos (xk n k) ^ 2 = 1 := Real.sin_sq_add_cos_sq _
+      rw [Real.cot_eq_cos_div_sin, div_pow]
+      field_simp
+      linarith [hs]
+    rw [hxk, hcot] at hlt
+    have hpos : (0 : ℝ) < Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 := by positivity
+    have h := mul_lt_mul_of_pos_left hlt hpos
+    have heq : Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 *
+        ((((2 * n + 1 : ℕ)) : ℝ) ^ 2 / ((k : ℝ) ^ 2 * Real.pi ^ 2)) = 1 / (k : ℝ) ^ 2 := by
+      field_simp
+      ring
+    rw [heq] at h
+    exact le_of_lt h
+  have hsum := Finset.sum_le_sum hstep
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, Finset.sum_const, hcard, sum_cot_sq] at hsum
+  simp only [nsmul_eq_mul, Nat.cast_ofNat, mul_one] at hsum
+  have heq : Real.pi ^ 2 / (((2 * n + 1 : ℕ)) : ℝ) ^ 2 *
+      ((n : ℝ) + (n : ℝ) * (2 * (n : ℝ) - 1) / 3)
+      = 2 * Real.pi ^ 2 * ((n : ℝ) * ((n : ℝ) + 1)) / (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2) := by
+    ring
+  rw [heq] at hsum
+  exact hsum
+
+theorem tendsto_lower :
+    Tendsto (fun n : ℕ => Real.pi ^ 2 * ((n : ℝ) * (2 * (n : ℝ) - 1)) /
+      (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2)) atTop (𝓝 (Real.pi ^ 2 / 6)) := by
+  have hinv : Tendsto (fun n : ℕ => (1 : ℝ) / (n : ℝ)) atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+  have hcongr : ∀ᶠ n : ℕ in atTop,
+      Real.pi ^ 2 * ((n : ℝ) * (2 * (n : ℝ) - 1)) / (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2)
+        = Real.pi ^ 2 / 3 * ((2 - 1 / (n : ℝ)) / (2 + 1 / (n : ℝ)) ^ 2) := by
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    have hn0 : (n : ℝ) ≠ 0 := by
+      have : n ≠ 0 := by omega
+      exact_mod_cast this
+    field_simp
+    ring
+  rw [tendsto_congr' hcongr]
+  have h2 : Tendsto (fun n : ℕ => (2 : ℝ) - 1 / (n : ℝ)) atTop (𝓝 (2 - 0)) :=
+    tendsto_const_nhds.sub hinv
+  have h3 : Tendsto (fun n : ℕ => (2 : ℝ) + 1 / (n : ℝ)) atTop (𝓝 (2 + 0)) :=
+    tendsto_const_nhds.add hinv
+  have h4 : Tendsto (fun n : ℕ => ((2 : ℝ) + 1 / (n : ℝ)) ^ 2) atTop (𝓝 ((2 + 0) ^ 2)) :=
+    h3.pow 2
+  have h5 := h2.div h4 (by norm_num)
+  have h6 := h5.const_mul (Real.pi ^ 2 / 3)
+  convert h6 using 1
+  norm_num
+
+theorem tendsto_upper :
+    Tendsto (fun n : ℕ => 2 * Real.pi ^ 2 * ((n : ℝ) * ((n : ℝ) + 1)) /
+      (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2)) atTop (𝓝 (Real.pi ^ 2 / 6)) := by
+  have hinv : Tendsto (fun n : ℕ => (1 : ℝ) / (n : ℝ)) atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+  have hcongr : ∀ᶠ n : ℕ in atTop,
+      2 * Real.pi ^ 2 * ((n : ℝ) * ((n : ℝ) + 1)) / (3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2)
+        = 2 * Real.pi ^ 2 / 3 * ((1 + 1 / (n : ℝ)) / (2 + 1 / (n : ℝ)) ^ 2) := by
+    filter_upwards [eventually_ge_atTop 1] with n hn
+    have hn0 : (n : ℝ) ≠ 0 := by
+      have : n ≠ 0 := by omega
+      exact_mod_cast this
+    field_simp
+    ring
+  rw [tendsto_congr' hcongr]
+  have h2 : Tendsto (fun n : ℕ => (1 : ℝ) + 1 / (n : ℝ)) atTop (𝓝 (1 + 0)) :=
+    tendsto_const_nhds.add hinv
+  have h3 : Tendsto (fun n : ℕ => (2 : ℝ) + 1 / (n : ℝ)) atTop (𝓝 (2 + 0)) :=
+    tendsto_const_nhds.add hinv
+  have h4 : Tendsto (fun n : ℕ => ((2 : ℝ) + 1 / (n : ℝ)) ^ 2) atTop (𝓝 ((2 + 0) ^ 2)) :=
+    h3.pow 2
+  have h5 := h2.div h4 (by norm_num)
+  have h6 := h5.const_mul (2 * Real.pi ^ 2 / 3)
+  convert h6 using 1
+  norm_num
+
+theorem tendsto_S : Tendsto S atTop (𝓝 (Real.pi ^ 2 / 6)) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_lower tendsto_upper lower_bound upper_bound
+
+theorem basel : HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2) (Real.pi ^ 2 / 6) := by
+  have hT_tendsto : Tendsto T atTop (𝓝 (Real.pi ^ 2 / 6)) := by
+    have h : Tendsto (fun n : ℕ => T (n + 1)) atTop (𝓝 (Real.pi ^ 2 / 6)) := by
+      have heq : (fun n : ℕ => T (n + 1)) = fun n => S n := funext T_succ_eq_S
+      rw [heq]
+      exact tendsto_S
+    exact (tendsto_add_atTop_iff_nat (f := T) 1).mp h
+  have hsum : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 2) := by
+    refine summable_of_sum_range_le (c := Real.pi ^ 2 / 6) (fun n => by positivity) ?_
+    intro n
+    have hSn : S n ≤ Real.pi ^ 2 / 6 := by
+      refine le_trans (upper_bound n) ?_
+      have h1 : (0 : ℝ) < 3 * (((2 * n + 1 : ℕ)) : ℝ) ^ 2 := by positivity
+      rw [div_le_iff₀ h1]
+      have hcast : (((2 * n + 1 : ℕ)) : ℝ) = 2 * (n : ℝ) + 1 := by push_cast; ring
+      rw [hcast]
+      have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+      nlinarith [Real.pi_pos, sq_nonneg (2 * (n : ℝ) + 1), hn]
+    rcases Nat.eq_zero_or_pos n with h | h
+    · subst h
+      simp [T]
+    · have hT : T n = S (n - 1) := by
+        obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+        simpa using T_succ_eq_S m
+      rw [hT]
+      exact hSn
+  refine (Summable.hasSum_iff_tendsto_nat hsum).mpr ?_
+  simpa [T] using hT_tendsto
+
+example : HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2) (Real.pi ^ 2 / 6) := hasSum_zeta_two
+
+end Basel
+
+#print axioms Basel.basel
