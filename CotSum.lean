@@ -1,7 +1,7 @@
 import Mathlib
 
 open Real Filter Topology
-owned Polynomial
+open Polynomial
 
 namespace Basel
 
