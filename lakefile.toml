@@ -1,0 +1,11 @@
+name = "basel"
+defaultTargets = ["Basel"]
+
+[[lean_lib]]
+name = "Basel"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "6fea32e6b3c406e14c68430b2a047754e576bda3"
