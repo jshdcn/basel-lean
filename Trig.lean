@@ -14,7 +14,7 @@ lemma I_pow_even (j : ℕ) : (Complex.I : ℂ) ^ (2 * j) = ((↑((-1 : ℝ) ^ j)
   | succ j ih =>
     rw [show 2 * (j + 1) = 2 * j + 2 by ring, pow_add, ih, pow_two, Complex.I_mul_I, pow_succ]
     push_cast
-    ring
+    try ring
 
 lemma I_pow_odd (j : ℕ) :
     (Complex.I : ℂ) ^ (2 * j + 1) = ((↑((-1 : ℝ) ^ j)) : ℂ) * Complex.I := by
@@ -51,9 +51,14 @@ lemma im_pow_add_I (t : ℝ) (n : ℕ) :
     have h1 : (Complex.I * (1 : ℂ)) ^ (2 * j) = ((↑((-1 : ℝ) ^ j)) : ℂ) := by
       rw [mul_one, I_pow_even]
     rw [h1]
-    simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_one, mul_zero, add_zero,
-      zero_add]
-    try ring
+    have h2 : ((↑((-1 : ℝ) ^ j)) : ℂ) * (t : ℂ) ^ (2 * n + 1 - 2 * j) *
+        ↑((2 * n + 1).choose (2 * j))
+        = (↑(((-1 : ℝ) ^ j) * t ^ (2 * n + 1 - 2 * j) *
+            ((2 * n + 1).choose (2 * j) : ℝ)) : ℝ) := by
+      push_cast
+      try ring
+    rw [h2]
+    simp
   rw [heven, zero_add]
   apply Finset.sum_congr rfl
   intro j hj
@@ -70,7 +75,7 @@ lemma im_pow_add_I (t : ℝ) (n : ℕ) :
     try ring]
   rw [Complex.mul_im]
   simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_one, mul_zero,
-    add_zero, zero_add]
+    add_zero]
   try ring
 
 theorem sin_mul_eq (n : ℕ) {x : ℝ} (hx : Real.sin x ≠ 0) :
@@ -80,8 +85,8 @@ theorem sin_mul_eq (n : ℕ) {x : ℝ} (hx : Real.sin x ≠ 0) :
   set c := Real.cos x with hc_def
   set t := Real.cot x with ht_def
   have hst : s * t = c := by
-    rw [hs_def, ht_def, hc_def, Real.cot_eq_cos_div_sin, ← mul_div_assoc,
-      mul_div_cancel_left₀ hx]
+    rw [hs_def, ht_def, hc_def, Real.cot_eq_cos_div_sin]
+    exact mul_div_cancel₀ (Real.cos x) hx
   have hsp : ((↑(s ^ (2 * n + 1))) : ℂ) = (s : ℂ) ^ (2 * n + 1) := by
     rw [map_pow]
   have hbase : ((c : ℂ) + (s : ℂ) * Complex.I) = (s : ℂ) * ((t : ℂ) + Complex.I) := by
@@ -94,7 +99,7 @@ theorem sin_mul_eq (n : ℕ) {x : ℝ} (hx : Real.sin x ≠ 0) :
   have him : (((c : ℂ) + (s : ℂ) * Complex.I) ^ (2 * n + 1)).im
       = s ^ (2 * n + 1) * ((((t : ℂ) + Complex.I) ^ (2 * n + 1)).im) := by
     rw [hpow, ← hsp, Complex.mul_im]
-    simp only [Complex.ofReal_re, Complex.ofReal_im, mul_one, mul_zero, add_zero, zero_add]
+    simp only [Complex.ofReal_re, Complex.ofReal_im, mul_one, mul_zero, add_zero]
   have hdM : ((c : ℂ) + (s : ℂ) * Complex.I) ^ (2 * n + 1)
       = (Real.cos (((2 * n + 1 : ℕ) : ℝ) * x) : ℂ) +
         (Real.sin (((2 * n + 1 : ℕ) : ℝ) * x) : ℂ) * Complex.I := by
