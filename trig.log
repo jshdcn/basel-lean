@@ -1,73 +1,59 @@
-Trig.lean:5:31: error: failed to prove index is valid, possible solutions:
-  - Use `have`-expressions to prove the index is valid
-  - Use `a[i]!` notation instead, runtime check is performed, and 'Panic' error message is produced if index is not valid
-  - Use `a[i]?` notation instead, result is an `Option` type
-  - Use `a[i]'h` notation instead, where `h` is a proof that index is valid
-X : ?m.1
-n : ℕ
-⊢ ?m.5 ℝ X
-Trig.lean:43:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  ∑ k ∈ Finset.range (2 * (n + 1)), ((Complex.I * 1) ^ k * ↑t ^ (2 * n + 1 - k) * ↑((2 * n + 1).choose k)).im
-in the target expression
-  ∑ x ∈ Finset.range (2 * (n + 1)),
-      Complex.imAddGroupHom ((Complex.I * 1) ^ x * ↑t ^ (2 * n + 1 - x) * ↑((2 * n + 1).choose x)) =
-    ∑ j ∈ Finset.range (n + 1), (-1) ^ j * ↑((2 * n + 1).choose (2 * j + 1)) * t ^ (2 * n - 2 * j)
-
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Trig.lean:48:50: error: unsolved goals
 t : ℝ
 n : ℕ
 hbase : ↑t + Complex.I = Complex.I * 1 + ↑t
-⊢ ∑ x ∈ Finset.range (2 * (n + 1)),
-      Complex.imAddGroupHom ((Complex.I * 1) ^ x * ↑t ^ (2 * n + 1 - x) * ↑((2 * n + 1).choose x)) =
-    ∑ j ∈ Finset.range (n + 1), (-1) ^ j * ↑((2 * n + 1).choose (2 * j + 1)) * t ^ (2 * n - 2 * j)
-Trig.lean:75:36: error: Function expected at
-  Q2
-but this term has type
-  ?m.1
+j : ℕ
+hj : j ∈ Finset.range (n + 1)
+h1 : (Complex.I * 1) ^ (2 * j) = ↑((-1) ^ j)
+⊢ (↑((-1) ^ j) * ↑t ^ (1 + n * 2 - j * 2)).re * (↑((1 + n * 2).choose (j * 2))).im +
+      (↑t ^ (1 + n * 2 - j * 2)).im * (↑((1 + n * 2).choose (j * 2))).re * (-1) ^ j =
+    0
+Trig.lean:54:69: warning: This simp argument is unused:
+  mul_one
 
-Note: Expected a function because this term is being applied to the argument
-  n
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_zero, add_zero, zero_add]
 
-Hint: The identifier `Q2` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
-Trig.lean:80:26: error: unsolved goals
-x✝ : Sort u_1
-Q2 : x✝
-n : ℕ
-x : ℝ
-s : ℝ := Real.sin x
-hx : s ≠ 0
-hs_def : s = Real.sin x
-c : ℝ := Real.cos x
-hc_def : c = Real.cos x
-t : ℝ := Real.cot x
-ht_def : t = Real.cot x
-hs : s ≠ 0
-⊢ Real.sin x * Real.cos x / Real.sin x = Real.cos x
-Trig.lean:91:72: error: unsolved goals
-x✝ : Sort u_1
-Q2 : x✝
-n : ℕ
-x : ℝ
-s : ℝ := Real.sin x
-hx : s ≠ 0
-hs_def : s = Real.sin x
-c : ℝ := Real.cos x
-hc_def : c = Real.cos x
-t : ℝ := Real.cot x
-ht_def : t = Real.cot x
-hs : s ≠ 0
-hst : s * t = c
-hbase : ↑c + ↑s * Complex.I = ↑s * (↑t + Complex.I)
-hpow : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑s ^ (2 * n + 1) * (↑t + Complex.I) ^ (2 * n + 1)
-⊢ (↑s ^ (2 * n + 1)).re * ((↑t + Complex.I) ^ (2 * n + 1)).im +
-      (↑s ^ (2 * n + 1)).im * ((↑t + Complex.I) ^ (2 * n + 1)).re =
-    s ^ (2 * n + 1) * ((↑t + Complex.I) ^ (2 * n + 1)).im
-Trig.lean:110:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  Real.cos x
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Trig.lean:54:78: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_one, add_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Trig.lean:54:88: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_one, mul_zero, zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Trig.lean:55:6: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, mul_one, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Trig.lean:73:14: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_one, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Trig.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.130 * ?m.129 / ?m.130
 in the target expression
-  (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑(Real.cos (↑(2 * n + 1) * x)) + ↑(Real.sin (↑(2 * n + 1) * x)) * Complex.I
+  Real.sin x * Real.cos x / Real.sin x = Real.cos x
 
-x✝ : Sort u_1
-Q2 : x✝
 n : ℕ
 x : ℝ
 s : ℝ := Real.sin x
@@ -77,40 +63,13 @@ c : ℝ := Real.cos x
 hc_def : c = Real.cos x
 t : ℝ := Real.cot x
 ht_def : t = Real.cot x
-hs : s ≠ 0
-hst : s * t = c
-hbase : ↑c + ↑s * Complex.I = ↑s * (↑t + Complex.I)
-hpow : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑s ^ (2 * n + 1) * (↑t + Complex.I) ^ (2 * n + 1)
-him : ((↑c + ↑s * Complex.I) ^ (2 * n + 1)).im = s ^ (2 * n + 1) * ((↑t + Complex.I) ^ (2 * n + 1)).im
-h :
-  (↑(Real.cos x) + ↑(Real.sin x) * Complex.I) ^ (2 * n + 1) =
-    Complex.cos ↑(↑(2 * n + 1) * x) + Complex.sin ↑(↑(2 * n + 1) * x) * Complex.I
-hc2 : ↑(2 * n + 1) * ↑x = ↑(↑(2 * n + 1) * x)
-⊢ (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑(Real.cos (↑(2 * n + 1) * x)) + ↑(Real.sin (↑(2 * n + 1) * x)) * Complex.I
-Trig.lean:100:48: error: unsolved goals
-x✝ : Sort u_1
-Q2 : x✝
-n : ℕ
-x : ℝ
-s : ℝ := Real.sin x
-hx : s ≠ 0
-hs_def : s = Real.sin x
-c : ℝ := Real.cos x
-hc_def : c = Real.cos x
-t : ℝ := Real.cot x
-ht_def : t = Real.cot x
-hs : s ≠ 0
-hst : s * t = c
-hbase : ↑c + ↑s * Complex.I = ↑s * (↑t + Complex.I)
-hpow : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑s ^ (2 * n + 1) * (↑t + Complex.I) ^ (2 * n + 1)
-him : ((↑c + ↑s * Complex.I) ^ (2 * n + 1)).im = s ^ (2 * n + 1) * ((↑t + Complex.I) ^ (2 * n + 1)).im
-hdM : (↑c + ↑s * Complex.I) ^ (2 * n + 1) = ↑(Real.cos (↑(2 * n + 1) * x)) + ↑(Real.sin (↑(2 * n + 1) * x)) * Complex.I
-⊢ (Complex.cos ((2 * ↑n + 1) * ↑x)).im + (Complex.sin ((2 * ↑n + 1) * ↑x)).re = Real.sin ((2 * ↑n + 1) * x)
-Trig.lean:114:13: error: Function expected at
-  Q2
-but this term has type
-  x✝
-
-Note: Expected a function because this term is being applied to the argument
-  n
+⊢ Real.sin x * Real.cos x / Real.sin x = Real.cos x
+Trig.lean:84:27: error: Application type mismatch: The argument
+  hx
+has type
+  s ≠ 0
+of sort `Prop` but is expected to have type
+  ?m.125
+of sort `Type ?u.79` in the application
+  @mul_div_cancel_left₀ ?m.125 ?m.126 ?m.127 ?m.128 hx
 'Basel.Trig.sin_mul_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
