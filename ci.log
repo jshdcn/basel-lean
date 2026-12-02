@@ -1,47 +1,202 @@
-@Polynomial.finsetSum_coeff : ∀ {R : Type u_1} [inst : Semiring R] {ι : Type u_2} (s : Finset ι) (f : ι → Polynomial R)
-  (n : ℕ), (∑ b ∈ s, f b).coeff n = ∑ b ∈ s, (f b).coeff n
-@Polynomial.coeff_C_mul : ∀ {R : Type u_1} {a : R} {n : ℕ} [inst : Semiring R] (p : Polynomial R),
-  (Polynomial.C a * p).coeff n = a * p.coeff n
-@Polynomial.coeff_X_pow : ∀ {R : Type u_1} [inst : Semiring R] (k n : ℕ),
-  (Polynomial.X ^ k).coeff n = if n = k then 1 else 0
-@Polynomial.natDegree_le_iff_coeff_eq_zero : ∀ {R : Type u_1} {n : ℕ} [inst : Semiring R] {p : Polynomial R},
-  p.natDegree ≤ n ↔ ∀ (N : ℕ), n < N → p.coeff N = 0
-@Polynomial.natDegree_eq_of_le_of_coeff_ne_zero : ∀ {R : Type u_1} {n : ℕ} [inst : Semiring R] {p : Polynomial R},
-  p.natDegree ≤ n → p.coeff n ≠ 0 → p.natDegree = n
-@Finset.sum_eq_single : ∀ {ι : Type u_1} {M : Type u_2} [inst : AddCommMonoid M] {s : Finset ι} {f : ι → M} (a : ι),
-  (∀ b ∈ s, b ≠ a → f b = 0) → (a ∉ s → f a = 0) → ∑ x ∈ s, f x = f a
-@Nat.sub_sub_self : ∀ {n m : ℕ}, m ≤ n → n - (n - m) = m
-Real.cot_eq_cos_div_sin : ∀ (x : ℝ), Real.cot x = Real.cos x / Real.sin x
-@Real.sin_lt : ∀ {x : ℝ}, 0 < x → Real.sin x < x
-@Real.lt_tan : ∀ {x : ℝ}, 0 < x → x < Real.pi / 2 → x < Real.tan x
-@Real.sin_eq_zero_iff : ∀ {x : ℝ}, Real.sin x = 0 ↔ ∃ n, ↑n * Real.pi = x
-@tendsto_of_tendsto_of_tendsto_of_le_of_le : ∀ {α : Type u_1} {β : Type u_2} [ts : TopologicalSpace α]
-  [inst : Preorder α] [OrderTopology α] {f g h : β → α} {b : Filter β} {a : α},
-  Filter.Tendsto g b (nhds a) → Filter.Tendsto h b (nhds a) → g ≤ f → f ≤ h → Filter.Tendsto f b (nhds a)
-CotSum.lean:15:8: error(lean.unknownIdentifier): Unknown identifier `tendsto_add_atTop_iff_nat`
-@Summable.hasSum_iff_tendsto_nat : ∀ {M : Type u_1} [inst : AddCommMonoid M] [inst_1 : TopologicalSpace M] {m : M}
-  [T2Space M] {f : ℕ → M},
-  Summable f → (HasSum f m ↔ Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, f i) Filter.atTop (nhds m))
-@summable_of_sum_range_le : ∀ {f : ℕ → ℝ} {c : ℝ},
-  (∀ (n : ℕ), 0 ≤ f n) → (∀ (n : ℕ), ∑ i ∈ Finset.range n, f i ≤ c) → Summable f
-Complex.cos_add_sin_mul_I_pow : ∀ (n : ℕ) (z : ℂ),
-  (Complex.cos z + Complex.sin z * Complex.I) ^ n = Complex.cos (↑n * z) + Complex.sin (↑n * z) * Complex.I
-Real.sin_sub : ∀ (x y : ℝ), Real.sin (x - y) = Real.sin x * Real.cos y - Real.cos x * Real.sin y
-@add_pow : ∀ {R : Type u_1} [inst : CommSemiring R] (x y : R) (n : ℕ),
-  (x + y) ^ n = ∑ m ∈ Finset.range (n + 1), x ^ m * y ^ (n - m) * ↑(n.choose m)
-Complex.mul_im : ∀ (z w : ℂ), (z * w).im = z.re * w.im + z.im * w.re
-Complex.ofReal_im : ∀ (r : ℝ), (↑r).im = 0
-@Finset.Ico_add_one_right_eq_Icc : ∀ {α : Type u_1} [inst : LinearOrder α] [inst_1 : One α]
-  [inst_2 : LocallyFiniteOrder α] [inst_3 : Add α] [SuccAddOrder α] [NoMaxOrder α] (a b : α),
-  Finset.Ico a (b + 1) = Finset.Icc a b
-@Finset.sum_Ico_eq_sum_range : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (m n : ℕ),
-  ∑ k ∈ Finset.Ico m n, f k = ∑ k ∈ Finset.range (n - m), f (m + k)
-@Finset.sum_range_succ' : ∀ {M : Type u_1} [inst : AddCommMonoid M] (f : ℕ → M) (n : ℕ),
-  ∑ k ∈ Finset.range (n + 1), f k = ∑ k ∈ Finset.range n, f (k + 1) + f 0
-@Polynomial.coeff_eq_esymm_roots_of_card : ∀ {R : Type u_1} [inst : CommRing R] [inst_1 : IsDomain R]
-  {p : Polynomial R},
-  p.roots.card = p.natDegree →
-    ∀ {k : ℕ}, k ≤ p.natDegree → p.coeff k = p.leadingCoeff * (-1) ^ (p.natDegree - k) * p.roots.esymm (p.natDegree - k)
-Polynomial.Chebyshev.U_real_cos : ∀ (θ : ℝ) (n : ℤ),
-  Polynomial.eval (Real.cos θ) (Polynomial.Chebyshev.U ℝ n) * Real.sin θ = Real.sin ((↑n + 1) * θ)
-hasSum_zeta_two : HasSum (fun n => 1 / ↑n ^ 2) (Real.pi ^ 2 / 6)
+CotSum.lean:56:8: warning: declaration uses `sorry`
+CotSum.lean:73:12: error(lean.unknownIdentifier): Unknown identifier `div_lt_div_iff`
+CotSum.lean:116:4: error: linarith failed to find a contradiction
+case h1
+n a b : ℕ
+ha1 : 1 ≤ a
+han : a ≤ n
+hb1 : 1 ≤ b
+hbn : b ≤ n
+h : cot (xk n a) ^ 2 = cot (xk n b) ^ 2
+ha : 0 < xk n a ∧ xk n a < π / 2
+hb : 0 < xk n b ∧ xk n b < π / 2
+hca : 0 < cot (xk n a)
+hcb : 0 < cot (xk n b)
+hsa : sin (xk n a) ≠ 0
+hsb : sin (xk n b) ≠ 0
+hcab : cos (xk n a) = sin (xk n a) * cot (xk n b)
+a✝ : sin (xk n b) * cos (xk n a) - cos (xk n b) * sin (xk n a) < 0
+⊢ False
+failed
+CotSum.lean:123:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  xk n b - xk n a
+in the target expression
+  |↑m| * π < π / 2
+
+n a b : ℕ
+ha1 : 1 ≤ a
+han : a ≤ n
+hb1 : 1 ≤ b
+hbn : b ≤ n
+h : cot (xk n a) ^ 2 = cot (xk n b) ^ 2
+ha : 0 < xk n a ∧ xk n a < π / 2
+hb : 0 < xk n b ∧ xk n b < π / 2
+hca : 0 < cot (xk n a)
+hcb : 0 < cot (xk n b)
+hcab : cot (xk n a) = cot (xk n b)
+hsub : sin (xk n b - xk n a) = 0
+hlt : |xk n b - xk n a| < π / 2
+m : ℤ
+hm : ↑m * π = xk n b - xk n a
+⊢ |↑m| * π < π / 2
+CotSum.lean:135:33: error: linarith failed to find a contradiction
+case h1
+n a b : ℕ
+ha1 : 1 ≤ a
+han : a ≤ n
+hb1 : 1 ≤ b
+hbn : b ≤ n
+h : cot (xk n a) ^ 2 = cot (xk n b) ^ 2
+ha : 0 < xk n a ∧ xk n a < π / 2
+hb : 0 < xk n b ∧ xk n b < π / 2
+hca : 0 < cot (xk n a)
+hcb : 0 < cot (xk n b)
+hcab : cot (xk n a) = cot (xk n b)
+hsub : sin (xk n b - xk n a) = 0
+hlt : |xk n b - xk n a| < π / 2
+hzero : xk n b - xk n a = 0
+hxab : ↑a * π = ↑(2 * n + 1) * xk n b
+a✝ : ↑a < ↑b
+⊢ False
+failed
+CotSum.lean:138:8: warning: declaration uses `sorry`
+CotSum.lean:154:4: error: linarith failed to find a contradiction
+x : ℝ
+h0 : 0 < x
+hp : x < π / 2
+htan : x < tan x
+hsin : 0 < sin x
+hcos : 0 < cos x
+htan' : x < sin x / cos x
+hxcos : x * cos x < sin x
+a✝ : sin x ^ 2 ≤ cos x ^ 2 * x ^ 2
+⊢ False
+failed
+CotSum.lean:155:40: error(lean.unknownIdentifier): Unknown identifier `div_lt_div_iff`
+CotSum.lean:144:34: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+hp : x < π / 2
+htan : x < tan x
+hsin : 0 < sin x
+hcos : 0 < cos x
+htan' : x < sin x / cos x
+hxcos : x * cos x < sin x
+hmain : cos x ^ 2 * x ^ 2 < sin x ^ 2
+⊢ cos x ^ 2 / sin x ^ 2 < 1 / x ^ 2
+CotSum.lean:163:6: error(lean.unknownIdentifier): Unknown identifier `div_lt_div_iff`
+CotSum.lean:159:38: error: unsolved goals
+x : ℝ
+h0 : 0 < x
+hp : x < π
+hsin : 0 < sin x
+hlt : sin x < x
+hsq : sin x ^ 2 < x ^ 2
+⊢ 1 / x ^ 2 < 1 / sin x ^ 2
+CotSum.lean:194:6: error: No goals to be solved
+CotSum.lean:201:6: error: No goals to be solved
+CotSum.lean:216:8: error(lean.unknownIdentifier): Unknown constant `Finset.card_Icc`
+CotSum.lean:233:6: error: No goals to be solved
+CotSum.lean:245:6: error: No goals to be solved
+CotSum.lean:250:27: warning: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [nsmul_eq_mul, mul_one] at hsum
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CotSum.lean:262:4: error: Type mismatch
+  Tendsto.comp tendsto_inv_atTop_zero tendsto_natCast_atTop_atTop
+has type
+  Tendsto ((fun r => r⁻¹) ∘ Nat.cast) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => 1 / ↑n) atTop (𝓝 0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CotSum.lean:265:75: error: unsolved goals
+hinv : Tendsto (fun n => 1 / ↑n) atTop (𝓝 0)
+n : ℕ
+hn : 1 ≤ n
+hn0 : ↑n ≠ 0
+⊢ -1 - ↑n * 2 + ↑n ^ 2 * 4 + ↑n ^ 3 * 8 = ↑n * ↑(1 + n * 2) ^ 2 * 2 - ↑(1 + n * 2) ^ 2
+CotSum.lean:260:72: error: unsolved goals
+case e'_5
+hinv : Tendsto (fun n => 1 / ↑n) atTop (𝓝 0)
+hcongr :
+  ∀ᶠ (n : ℕ) in atTop,
+    π ^ 2 * (↑n * (2 * ↑n - 1)) / (3 * ↑(2 * n + 1) ^ 2) = π ^ 2 / 3 * ((2 - 1 / ↑n) / (2 + 1 / ↑n) ^ 2)
+h2 : Tendsto (fun n => 2 - 1 / ↑n) atTop (𝓝 (2 - 0))
+h3 : Tendsto (fun n => 2 + 1 / ↑n) atTop (𝓝 (2 + 0))
+h4 : Tendsto (fun n => (2 + 1 / ↑n) ^ 2) atTop (𝓝 ((2 + 0) ^ 2))
+h5 : Tendsto ((fun n => 2 - 1 / ↑n) / fun n => (2 + 1 / ↑n) ^ 2) atTop (𝓝 ((2 - 0) / (2 + 0) ^ 2))
+h6 :
+  Tendsto (fun x => π ^ 2 / 3 * ((fun n => 2 - 1 / ↑n) / fun n => (2 + 1 / ↑n) ^ 2) x) atTop
+    (𝓝 (π ^ 2 / 3 * ((2 - 0) / (2 + 0) ^ 2)))
+⊢ π ^ 2 / 6 = π ^ 2 / 3 * (1 / 2)
+CotSum.lean:288:4: error: Type mismatch
+  Tendsto.comp tendsto_inv_atTop_zero tendsto_natCast_atTop_atTop
+has type
+  Tendsto ((fun r => r⁻¹) ∘ Nat.cast) atTop (𝓝 0)
+but is expected to have type
+  Tendsto (fun n => 1 / ↑n) atTop (𝓝 0)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CotSum.lean:291:79: error: unsolved goals
+hinv : Tendsto (fun n => 1 / ↑n) atTop (𝓝 0)
+n : ℕ
+hn : 1 ≤ n
+hn0 : ↑n ≠ 0
+⊢ 1 + ↑n * 4 + ↑n ^ 2 * 4 = ↑(1 + n * 2) ^ 2
+CotSum.lean:286:72: error: unsolved goals
+case e'_5
+hinv : Tendsto (fun n => 1 / ↑n) atTop (𝓝 0)
+hcongr :
+  ∀ᶠ (n : ℕ) in atTop,
+    2 * π ^ 2 * (↑n * (↑n + 1)) / (3 * ↑(2 * n + 1) ^ 2) = 2 * π ^ 2 / 3 * ((1 + 1 / ↑n) / (2 + 1 / ↑n) ^ 2)
+h2 : Tendsto (fun n => 1 + 1 / ↑n) atTop (𝓝 (1 + 0))
+h3 : Tendsto (fun n => 2 + 1 / ↑n) atTop (𝓝 (2 + 0))
+h4 : Tendsto (fun n => (2 + 1 / ↑n) ^ 2) atTop (𝓝 ((2 + 0) ^ 2))
+h5 : Tendsto ((fun n => 1 + 1 / ↑n) / fun n => (2 + 1 / ↑n) ^ 2) atTop (𝓝 ((1 + 0) / (2 + 0) ^ 2))
+h6 :
+  Tendsto (fun x => 2 * π ^ 2 / 3 * ((fun n => 1 + 1 / ↑n) / fun n => (2 + 1 / ↑n) ^ 2) x) atTop
+    (𝓝 (2 * π ^ 2 / 3 * ((1 + 0) / (2 + 0) ^ 2)))
+⊢ π ^ 2 / 6 = 2 * π ^ 2 / 3 * (1 / 4)
+CotSum.lean:332:4: error: unsolved goals
+case inl
+hT_tendsto : Tendsto T atTop (𝓝 (π ^ 2 / 6))
+hSn : S 0 ≤ π ^ 2 / 6
+⊢ 0 ≤ π ^ 2 / 6
+CotSum.lean:337:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  T n
+in the target expression
+  ∑ i ∈ Finset.range n, 1 / ↑i ^ 2 ≤ π ^ 2 / 6
+
+case inr
+hT_tendsto : Tendsto T atTop (𝓝 (π ^ 2 / 6))
+n : ℕ
+hSn : S n ≤ π ^ 2 / 6
+h : n > 0
+hT : T n = S (n - 1)
+⊢ ∑ i ∈ Finset.range n, 1 / ↑i ^ 2 ≤ π ^ 2 / 6
+CotSum.lean:340:2: error: Type mismatch: After simplification, term
+  hT_tendsto
+ has type
+  Tendsto T atTop (𝓝 (π ^ 2 / 6))
+but is expected to have type
+  Tendsto (fun n => ∑ x ∈ Finset.range n, (↑x ^ 2)⁻¹) atTop (𝓝 (π ^ 2 / 6))
+CotSum.lean:333:12: warning: This simp argument is unused:
+  T
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Basel.basel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
