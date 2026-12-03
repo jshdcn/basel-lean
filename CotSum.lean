@@ -566,8 +566,6 @@ theorem basel : HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2) (Real.pi ^ 2 / 6) := b
   refine (Summable.hasSum_iff_tendsto_nat hsum).mpr ?_
   exact hT_tendsto
 
-example : HasSum (fun n : ℕ => 1 / (n : ℝ) ^ 2) (Real.pi ^ 2 / 6) := hasSum_zeta_two
-
 end Basel
 
 #print axioms Basel.basel
