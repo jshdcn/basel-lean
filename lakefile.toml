@@ -1,9 +1,7 @@
 name = "basel"
 defaultTargets = ["Basel"]
-
 [[lean_lib]]
 name = "Basel"
-
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
