@@ -57,8 +57,7 @@ lemma im_pow_add_I (t : ℝ) (n : ℕ) :
             ((2 * n + 1).choose (2 * j) : ℝ)) : ℝ) : ℂ) := by
       push_cast
       try ring
-    rw [h2]
-    simp
+    rw [h2, Complex.ofReal_im]
   rw [heven, zero_add]
   apply Finset.sum_congr rfl
   intro j hj
