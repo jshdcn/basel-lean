@@ -500,7 +500,7 @@ theorem tendsto_lower :
   have h5 := h2.div h4 (by norm_num)
   have h6 := h5.const_mul (Real.pi ^ 2 / 3)
   convert h6 using 1
-  ring
+  ring_nf
 
 theorem tendsto_upper :
     Tendsto (fun n : ℕ => 2 * Real.pi ^ 2 * ((n : ℝ) * ((n : ℝ) + 1)) /
@@ -528,7 +528,7 @@ theorem tendsto_upper :
   have h5 := h2.div h4 (by norm_num)
   have h6 := h5.const_mul (2 * Real.pi ^ 2 / 3)
   convert h6 using 1
-  ring
+  ring_nf
 
 theorem tendsto_S : Tendsto S atTop (𝓝 (Real.pi ^ 2 / 6)) :=
   tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_lower tendsto_upper lower_bound upper_bound
