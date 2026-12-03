@@ -101,7 +101,7 @@ lemma im_pow_add_I (t : ℝ) (n : ℕ) :
         = ((↑(((-1 : ℝ) ^ j) * t ^ (2 * n + 1 - 2 * j) *
             ((2 * n + 1).choose (2 * j) : ℝ)) : ℝ) : ℂ) := by
       push_cast
-      try ring
+      ring
     rw [h2, Complex.ofReal_im]
   rw [heven, zero_add]
   apply Finset.sum_congr rfl
@@ -116,11 +116,11 @@ lemma im_pow_add_I (t : ℝ) (n : ℕ) :
       = (↑(((-1 : ℝ) ^ j) * t ^ (2 * n - 2 * j) *
           ((2 * n + 1).choose (2 * j + 1) : ℝ))) * Complex.I by
     push_cast
-    try ring]
+    ring]
   rw [Complex.mul_im]
-  simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, zero_mul,
+  simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero,
     add_zero]
-  try ring
+  ring
 
 theorem sin_mul_eq_sin_pow_mul_Q_eval_cot_sq (n : ℕ) {x : ℝ} (hx : Real.sin x ≠ 0) :
     Real.sin (((2 * n + 1 : ℕ) : ℝ) * x)
@@ -133,25 +133,25 @@ theorem sin_mul_eq_sin_pow_mul_Q_eval_cot_sq (n : ℕ) {x : ℝ} (hx : Real.sin 
     exact mul_div_cancel₀ (Real.cos x) hx
   have hsp : ((↑(s ^ (2 * n + 1))) : ℂ) = (s : ℂ) ^ (2 * n + 1) := by
     push_cast
-    try ring
+    ring
   have hbase : ((c : ℂ) + (s : ℂ) * Complex.I) = (s : ℂ) * ((t : ℂ) + Complex.I) := by
     rw [← hst]
     push_cast
-    try ring
+    ring
   have hpow : ((c : ℂ) + (s : ℂ) * Complex.I) ^ (2 * n + 1)
       = (s : ℂ) ^ (2 * n + 1) * ((t : ℂ) + Complex.I) ^ (2 * n + 1) := by
     rw [hbase, mul_pow]
   have him : (((c : ℂ) + (s : ℂ) * Complex.I) ^ (2 * n + 1)).im
       = s ^ (2 * n + 1) * ((((t : ℂ) + Complex.I) ^ (2 * n + 1)).im) := by
     rw [hpow, ← hsp, Complex.mul_im]
-    simp only [Complex.ofReal_re, Complex.ofReal_im, mul_zero, zero_mul, add_zero]
+    simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
   have hdM : ((c : ℂ) + (s : ℂ) * Complex.I) ^ (2 * n + 1)
       = (Real.cos (((2 * n + 1 : ℕ) : ℝ) * x) : ℂ) +
         (Real.sin (((2 * n + 1 : ℕ) : ℝ) * x) : ℂ) * Complex.I := by
     have h := Complex.cos_add_sin_mul_I_pow (2 * n + 1) (x : ℂ)
     have hc2 : ((2 * n + 1 : ℕ) : ℂ) * (x : ℂ) = (((2 * n + 1 : ℕ) : ℝ) * x : ℝ) := by
       push_cast
-      try ring
+      ring
     rw [hc2] at h
     rw [hc_def, hs_def]
     simpa [Complex.ofReal_cos, Complex.ofReal_sin, Complex.ofReal_mul] using h
@@ -489,7 +489,7 @@ theorem tendsto_lower :
       exact_mod_cast this
     field_simp
     push_cast
-    try ring
+    ring
   rw [tendsto_congr' hcongr]
   have h2 : Tendsto (fun n : ℕ => (2 : ℝ) - 1 / (n : ℝ)) atTop (𝓝 (2 - 0)) :=
     tendsto_const_nhds.sub hinv
@@ -517,7 +517,7 @@ theorem tendsto_upper :
       exact_mod_cast this
     field_simp
     push_cast
-    try ring
+    ring
   rw [tendsto_congr' hcongr]
   have h2 : Tendsto (fun n : ℕ => (1 : ℝ) + 1 / (n : ℝ)) atTop (𝓝 (1 + 0)) :=
     tendsto_const_nhds.add hinv
