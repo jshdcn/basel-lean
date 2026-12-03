@@ -1,19 +1,16 @@
-Trig.lean:48:50: error: unsolved goals
-t : ℝ
-n : ℕ
-hbase : ↑t + Complex.I = Complex.I * 1 + ↑t
-j : ℕ
-hj : j ∈ Finset.range (n + 1)
-h1 : (Complex.I * 1) ^ (2 * j) = ↑((-1) ^ j)
-h2 :
-  ↑((-1) ^ j) * ↑t ^ (2 * n + 1 - 2 * j) * ↑((2 * n + 1).choose (2 * j)) =
-    ↑((-1) ^ j * t ^ (2 * n + 1 - 2 * j) * ↑((2 * n + 1).choose (2 * j)))
-⊢ ((-1) ^ j).re * (↑t ^ (2 * n + 1 - 2 * j)).im + ((-1) ^ j).im * (↑t ^ (2 * n + 1 - 2 * j)).re = 0 ∨
-    (2 * n + 1).choose (2 * j) = 0
-Trig.lean:77:89: warning: This simp argument is unused:
+Trig.lean:76:89: warning: This simp argument is unused:
   zero_mul
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, add_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Trig.lean:59:6: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Trig.lean:74:4: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Trig.lean:78:2: warning: Unused tactic linter: `try` can be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
